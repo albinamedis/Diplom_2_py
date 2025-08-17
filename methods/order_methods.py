@@ -1,6 +1,6 @@
 import requests
 import allure
-from data import BASE_URL_ORDER
+from data import BASE_URL
 
 class OrderMethods:
 
@@ -9,7 +9,7 @@ class OrderMethods:
         headers = {}
         if token:
             headers['Authorization'] = token
-        response = requests.post(f"{BASE_URL_ORDER}orders", json = ingredients, headers=headers)
+        response = requests.post(f"{BASE_URL}orders", json = ingredients, headers=headers)
         return response
 
     @allure.step("Получение списка заказов пользователя")
@@ -17,6 +17,6 @@ class OrderMethods:
         headers = {}
         if token:
             headers['Authorization'] = token
-        response = requests.get(f"{BASE_URL_ORDER}orders", headers=headers)
+        response = requests.get(f"{BASE_URL}orders", headers=headers)
         return response
     
